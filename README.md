@@ -1,20 +1,41 @@
-<div align="center">
-🛒 Amazon E-Commerce Analytics & Prediction Platform
-From raw CSVs to business decisions: MySQL (Bronze → Silver → Gold) → Python ML → Power BI
+<div align="center"> <img src="assets/banner.png" alt="Amazon E-Commerce Analytics & Prediction Platform" width="100%"/> <br/>
 
-Show Image Show Image Show Image Show Image Show Image Show Image
+Show Image Show Image Show Image Show Image Show Image Show Image Show Image Show Image
 
-180,000 order lines · 60,000 orders · 15,000 customers · 8,000 products · 500 sellers · Jan 2022 – Jun 2026
+Show Image Show Image Show Image Show Image Show Image
 
-🎥 Watch the 2-minute demo · 📊 Dashboard · 🧠 ML results · 💡 Insights · 🚀 Run it
+From raw CSVs to business decisions
 
-</div>
-⚡ TL;DR for Recruiters (30-second read)
+A medallion-architecture SQL warehouse → Python ML → 3-page Power BI dashboard
+
+🎥 Demo Video  •  📊 Dashboard  •  🧠 ML Results  •  💡 Insights  •  🚀 Run It
+
+<br/> <img src="assets/kpi_cards.png" alt="Key KPIs" width="100%"/> </div>
+⚡ TL;DR for Recruiters <sub>(30-second read)</sub>
 	
 What I built	An end-to-end analytics system on a 10-table Amazon-style marketplace dataset: a medallion-architecture SQL warehouse (7 Silver + 2 Gold views), EDA + 3 ML problems in Python, and a 3-page Power BI dashboard.
 Headline numbers	₹2.74B net revenue · ₹1.45B profit (53% margin) · 51,026 successful orders · Electronics = 40% of revenue and ~50% of profit · 15% of gross revenue lost to cancellations & returns.
 Skills on display	Window functions (LAG, DENSE_RANK, ROW_NUMBER), CTEs, view-based data modelling, data validation, feature engineering, leakage-aware time-series & churn modelling, baseline benchmarking, DAX, dashboard design.
 What makes it different	I benchmarked every model against a naive baseline and reported the results honestly, including where ML did not beat simple methods (see Results and Limitations). I also documented the data-quality bugs I found in my own pipeline and how to fix them.
+📖 The Story Behind This Project
+
+[!NOTE] Imagine you've just joined the analytics team of a fast-growing online marketplace. On day one, the CEO drops six questions on your desk and the data is spread across 10 messy tables with duplicates, text-typed dates and a stray bad value. There is no dashboard and no single source of truth. This project is how I'd answer.
+
+#	The CEO asks…	How this project answers it	Section
+1	"Where does our money actually come from?"	A profit-aware Gold fact table, then revenue & margin by category, seller, state	SQL
+2	"How much do we lose to cancellations and returns?"	Revenue-to-profit waterfall: ₹0.48B (15%) leaks	Insights
+3	"Are we about to run out of stock on what matters?"	Stock-out risk query: 54.7% of records at/below reorder level	Inventory
+4	"Is slow delivery hurting us?"	Delay analysis by courier and its effect on returns	Logistics
+5	"What will we sell tomorrow?"	SARIMA forecast benchmarked against 6 other models	Forecast
+6	"Who is about to stop buying?"	Leakage-safe churn model, with an honest verdict on its strength	Churn
+
+The journey in four acts
+
+🧱 Build the foundation: clean 10 raw tables into reusable SQL layers (Bronze → Silver → Gold).
+🔍 Understand the business: SQL + EDA to find where profit, risk and leakage live.
+🔮 Predict the future: forecast revenue, predict line-item revenue, score churn risk, each against a baseline.
+📊 Tell the story: a 3-page Power BI dashboard that leaders can click through.
+<p align="center"><img src="assets/architecture.png" width="100%" alt="End-to-end architecture"/></p>
 📑 Table of Contents
 Project Overview
 Business Problem
@@ -46,7 +67,7 @@ Explore sales and customer behaviour in Python (distributions, correlations, out
 Predict three things the business cares about: daily revenue, line-item revenue and customer churn.
 Communicate results through an interactive 3-page Power BI dashboard.
 
-Note on data: the dataset appears synthetic/simulated (e.g., near-uniform courier shares, identical order values for Prime and non-Prime customers). I treat it as a realistic practice dataset, and I call out where this limits the conclusions.
+[!NOTE] Note on data: the dataset appears synthetic/simulated (e.g., near-uniform courier shares, identical order values for Prime and non-Prime customers). I treat it as a realistic practice dataset, and I call out where this limits the conclusions.
 
 🎯 Business Problem
 
@@ -459,7 +480,7 @@ Random Forest	1,617,276	2,087,244	36.95%
 SVR (RBF)	2,392,766	2,973,555	54.67%
 <p align="center"><img src="assets/forecast_model_comparison.png" width="85%" alt="Forecast model comparison"/></p> <p align="center"><img src="assets/forecast_vs_actual.png" width="85%" alt="Forecast vs actual"/></p>
 
-Honest takeaway: SARIMA was the best model, but it beat the simple 7-day-average baseline by only ~1.2% in MAE (681K vs 689K). The tree/SVR models performed worse than the baseline, a sign that this series has little structure beyond recent level. I'd recommend the simple baseline or SARIMA with a ±15.6% planning error band, not a claim of high-accuracy forecasting.
+[!TIP] Honest takeaway: SARIMA was the best model, but it beat the simple 7-day-average baseline by only ~1.2% in MAE (681K vs 689K). The tree/SVR models performed worse than the baseline, a sign that this series has little structure beyond recent level. I'd recommend the simple baseline or SARIMA with a ±15.6% planning error band, not a claim of high-accuracy forecasting.
 
 B) Customer churn prediction (classification)
 
@@ -486,7 +507,7 @@ Gradient Boosting	74.0%	74.3%	98.9%	84.9%	0.586
 
 Top predictors (Random Forest): recency_days (25.6%), total_spend (18.5%), avg_order_value (18.2%), age (13.6%).
 
-Honest takeaway: ROC-AUC of ~0.59 means the models have weak discriminative power. Gradient Boosting's 74% accuracy is almost identical to the 73.8% you'd get by predicting "churn" for everyone: its 98.9% recall comes from flagging nearly all customers. I would not deploy this model for targeted retention spend; I'd first add richer behavioural data (see Future Improvements).
+[!WARNING] Honest takeaway: ROC-AUC of ~0.59 means the models have weak discriminative power. Gradient Boosting's 74% accuracy is almost identical to the 73.8% you'd get by predicting "churn" for everyone: its 98.9% recall comes from flagging nearly all customers. I would not deploy this model for targeted retention spend; I'd first add richer behavioural data (see Future Improvements).
 
 C) Line-item revenue prediction (regression)
 
@@ -502,6 +523,23 @@ Overfitting check: train R² 0.709 vs test R² 0.636, a modest gap.
 Drivers: category = Electronics (58% importance) and seller_rating (13.7%).
 Business-level accuracy: total predicted ₹639.9M vs actual ₹644.3M (−0.7%) at the aggregate level, but line-level WAPE is 51.2%, so the model is useful for portfolio-level estimates, not individual-line pricing.
 💡 Key Business Insights
+📈 Visual summary
+
+Where the money goes: gross revenue → profit
+
+<p align="center"><img src="assets/revenue_to_profit_waterfall.png" width="80%" alt="Revenue to profit waterfall"/></p>
+
+Customer & order behaviour snapshot
+
+<p align="center"><img src="assets/business_snapshot.png" width="100%" alt="Order status, payment methods, top states"/></p>
+
+Operational risk: inventory and delivery
+
+<p align="center"><img src="assets/inventory_logistics_snapshot.png" width="95%" alt="Inventory risk and courier lateness"/></p>
+
+[!IMPORTANT] Three things leadership should remember: (1) Electronics earns ~50% of profit; (2) 15% of gross revenue leaks through cancellations and returns; (3) over half of stock records sit at or below reorder level, including in Electronics.
+
+🔎 Detailed findings
 #	Insight	Evidence
 1	Strong, sustained growth	Net revenue: ₹0.16B (2022) → ₹0.35B → ₹0.55B → ₹0.90B (2025); H1-2026 already ₹0.78B vs ₹0.39B in H1-2025
 2	Electronics is the profit engine	40.4% of delivered revenue and 49.5% of delivered profit at a 65% margin; top-5 categories = 75.1% of profit
@@ -526,7 +564,7 @@ Priority	Recommendation	Why (evidence)
 🟡 8	Target marketing at the top-3 states and test expansion in under-penetrated ones	One-third of delivered revenue comes from 3 states
 🏁 Results & Impact
 
-This is an analytics portfolio project on a static dataset. It has not been deployed, so I am not claiming realised business impact. Below is what the work actually produced and quantified.
+[!IMPORTANT] This is an analytics portfolio project on a static dataset. It has not been deployed, so I am not claiming realised business impact. Below is what the work actually produced and quantified.
 
 Delivered
 
@@ -671,6 +709,7 @@ NLP	Sentiment/topic analysis on the 120K reviews	Quality & seller insights
 Dashboard	Add an executive KPI page (revenue, margin, leakage, inventory risk) and row-level security	Decision-ready for leadership
 Deployment	Streamlit/Power BI Service app; Dockerised pipeline	Live demo for recruiters
 🧠 Skills Demonstrated
+<table> <tr> <td align="center" width="25%"><h3>🗄️ SQL</h3>CTEs · Window functions<br/>(<code>LAG</code>, <code>DENSE_RANK</code>, <code>ROW_NUMBER</code>)<br/>Views · Conditional aggregation</td> <td align="center" width="25%"><h3>🐍 Python</h3>pandas · NumPy · seaborn<br/>scikit-learn · statsmodels<br/>Pipelines · Feature engineering</td> <td align="center" width="25%"><h3>🤖 ML</h3>SARIMA · Random Forest<br/>Gradient Boosting · SVR<br/>Logistic Regression</td> <td align="center" width="25%"><h3>📊 BI</h3>Power BI · DAX<br/>Custom visuals · Drill-down<br/>Dashboard design</td> </tr> <tr> <td align="center"><h3>🧱 Data Modelling</h3>Medallion architecture<br/>Fact-table design<br/>No-fan-out joins</td> <td align="center"><h3>✅ Data Quality</h3>Deduplication · Validation<br/>Outlier tracing<br/>Formula proof on 180K rows</td> <td align="center"><h3>⚖️ Evaluation</h3>Baselines · Leakage control<br/>Majority-class check<br/>Overfit check</td> <td align="center"><h3>💼 Business Thinking</h3>Insights → Actions<br/>Risk sizing<br/>Honest limitations</td> </tr> </table>
 Skill	Where to see it
 Advanced SQL (CTEs, LAG, DENSE_RANK, ROW_NUMBER, conditional aggregation)	sql/02–05
 Data modelling (medallion architecture, fact table design, no-fan-out joins)	Silver/Gold layers
