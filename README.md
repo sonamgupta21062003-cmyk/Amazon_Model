@@ -14,7 +14,8 @@
   <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white"/>
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
 </p>
-##  Project Highlights
+##  **Project Highlights**
+
 
 | Component                 | Implementation                                                   |
 | ------------------------- | ---------------------------------------------------------------- |
@@ -50,18 +51,6 @@ It focuses on:
 
 **Data Analytics | Advanced SQL | Python | Machine Learning | Power BI | Business Intelligence**
 
-*Built to demonstrate practical analytical thinking, technical problem-solving, predictive modelling, and business-oriented decision-making.*
-
-<div align="center">
-
-#  Amazon E-Commerce Analytics
-
-### From raw tables to decisions: SQL Medallion Pipeline · Machine Learning · Power BI
-
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 
 **Sales forecasting · Customer churn prediction · Revenue prediction**
 
@@ -92,7 +81,7 @@ The goal was to answer the questions a business team actually asks: *How much wi
 
 ---
 
-## 🎯 Key Business Outcomes
+##  Key Business Outcomes
 
 | Metric | Value |
 |---|---|
