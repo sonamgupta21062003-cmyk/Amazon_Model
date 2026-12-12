@@ -1,14 +1,7 @@
 # 🛒 Amazon E-Commerce Analytics & Machine Learning Platform
 
-\<p align="center">   \<strong>Turning Large-Scale E-Commerce Data into Actionable Business Intelligence\</strong> \</p>
 
-\<p align="center">   An end-to-end Data Analytics and Machine Learning project integrating advanced SQL, Python, predictive modelling, and interactive Power BI dashboards to analyse business performance, understand customer behaviour, and support data-driven decision-making. \</p>
-
----
-
-## 🚀 Technology Stack
-
-## 🚀 Technology Stack
+##  Technology Stack
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
@@ -21,7 +14,7 @@
   <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white"/>
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
 </p>
-## 📊 Project Highlights
+##  Project Highlights
 
 | Component                 | Implementation                                                   |
 | ------------------------- | ---------------------------------------------------------------- |
@@ -41,7 +34,7 @@
 - **3** — Machine Learning Use Cases
 - **3** — Interactive Power BI Dashboard Pages
 
-## 💡 What Makes This Project Valuable?
+##  What Makes This Project Valuable?
 
 This project demonstrates the complete analytics lifecycle, from transforming raw relational data into structured analytical models to developing predictive solutions and communicating findings through business-focused dashboards.
 
@@ -53,7 +46,7 @@ It focuses on:
 - Evaluating inventory and delivery-related risks.
 - Translating analytical findings into actionable business recommendations.
 
-## 👩‍💻 Project Focus
+##  Project Focus
 
 **Data Analytics | Advanced SQL | Python | Machine Learning | Power BI | Business Intelligence**
 
@@ -61,7 +54,7 @@ It focuses on:
 
 <div align="center">
 
-# 🛒 Amazon E-Commerce Analytics
+#  Amazon E-Commerce Analytics
 
 ### From raw tables to decisions: SQL Medallion Pipeline · Machine Learning · Power BI
 
@@ -78,7 +71,7 @@ It focuses on:
 
 ---
 
-## 📖 Project Overview
+##  Project Overview
 
 This project takes a raw e-commerce database (15,000 customers, 60,000 orders, 180,000 order items, Jan 2022 – Jun 2026) and turns it into a complete analytics workflow. Messy MySQL tables are cleaned into a **Silver layer**, joined into analysis-ready **Gold views**, explored in Python, and used to train three machine-learning models. The model outputs are then published as a three-page **Power BI** report.
 
@@ -86,7 +79,7 @@ The goal was to answer the questions a business team actually asks: *How much wi
 
 ---
 
-## 🧰 Technology Stack
+##  Technology Stack
 
 | Layer | Tools |
 |---|---|
@@ -115,7 +108,7 @@ The goal was to answer the questions a business team actually asks: *How much wi
 
 ---
 
-## ❓ Business Problems
+##  Business Problems
 
 1. **Growth tracking:** How are revenue and profit changing month over month?
 2. **Product performance:** Which products are the most profitable in each category?
@@ -128,7 +121,7 @@ The goal was to answer the questions a business team actually asks: *How much wi
 
 ---
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 ```mermaid
 flowchart LR
@@ -152,7 +145,7 @@ flowchart LR
 
 ---
 
-## 🗄️ Data Analysis & SQL
+##  Data Analysis & SQL
 
 ### Silver layer: cleaning and standardisation
 
@@ -205,7 +198,34 @@ flowchart LR
 | Geography | Maharashtra (13.3%), Gujarat (10.2%) and Uttar Pradesh (10.1%) lead |
 | Sellers | 82.1% of records involve verified sellers |
 
----
+**1. Categorical distributions** (order status, category, payment, delivery, courier)
+
+<img width="980" height="597" alt="image" src="https://github.com/user-attachments/assets/f43b710f-c346-4c62-bff6-683e1d202097" />
+
+
+- Most order items are **Delivered**; Shipped is the next largest group, and Returned, Pending and Cancelled are each a small slice. About 88% of payments are *Completed*.
+- **Electronics** is the largest category (~11.9 K items, 6.6%), followed by Fashion and Mobile Accessories; the remaining categories sit in a narrow 5.6 K to 8.4 K band.
+- **UPI** is the leading payment method, ahead of credit and debit cards.
+- All **seven couriers carry almost identical volume** (~25–26 K items each), so courier comparisons are fair and no single courier dominates delivery.
+
+**2. Distribution of price, revenue, profit and discount**
+
+<img width="1006" height="591" alt="image" src="https://github.com/user-attachments/assets/eea43aab-7049-4b23-a8e1-e5c9c87ba6a6" />
+
+
+- All four fields are **heavily right-skewed**: most items are low-value, with a long tail of expensive products (unit price up to ~₹150 K, item revenue up to ~₹596 K).
+- At least half of all items carry **no discount**; a few have very large ones.
+- *Why it matters:* averages are pulled up by a small number of big orders, so the analysis uses medians and outlier checks, and tree-based models (which cope with skew) were preferred over linear ones.
+
+**3. Correlation heatmap for sales features**
+
+<img width="1177" height="830" alt="image" src="https://github.com/user-attachments/assets/1bbad3ac-0434-407a-8bbd-589865130e28" />
+
+
+- Revenue, COGS and profit move together (revenue ↔ profit **0.98**, revenue ↔ COGS **0.96**), and **unit price** is the main driver of revenue (**0.85**); quantity matters much less (0.25).
+- **Shipping cost and seller rating have essentially zero correlation** with revenue, so they are unlikely to help predict order value.
+- The same check on customers showed that **age and Prime status are uncorrelated with spend and order behaviour**, which explains why the demographics-only churn model barely beat chance (ROC-AUC 0.54).
+
 
 ## 🤖 Machine Learning Results
 
@@ -227,6 +247,10 @@ All three models read from the Gold layer and export their predictions to CSV fo
 - SARIMA orders were compared on a validation split, then evaluated **walk-forward** (one day ahead, refreshed with each actual).
 - Total forecast over the test window: **₹1.35 bn vs ₹1.41 bn actual (−4.6%)**.
 - ⚠️ **Honest reading:** SARIMA beats the 7-day moving-average baseline by only ~1% on MAE. The tree-based and SVR models did worse because revenue is trending upward and they cannot predict beyond the range seen in training.
+- <img width="433" height="317" alt="image" src="https://github.com/user-attachments/assets/309f1781-5083-4f5c-ad43-4c99fb681ead" />
+<img width="1716" height="700" alt="image" src="https://github.com/user-attachments/assets/ad613784-db39-4210-9df3-0843b560242e" />
+<img width="1712" height="605" alt="image" src="https://github.com/user-attachments/assets/76cc73aa-a8ff-4451-9c95-b6e162873bc1" />
+
 
 ### 2) Customer churn classification
 
@@ -252,6 +276,9 @@ All three models read from the Gold layer and export their predictions to CSV fo
 - Confusion matrix (Random Forest, test set): TN 195 · FP 469 · FN 341 · TP 1,526.
 - **Top drivers:** `recency_days` (25.6%), `total_spend` (18.5%), `avg_order_value` (18.2%), `age` (13.6%).
 
+  <img width="642" height="318" alt="image" src="https://github.com/user-attachments/assets/55583573-740f-4b2f-98f7-b4f2e4a8e697" />
+
+
 ### 3) Order-item revenue prediction
 
 **Target:** `item_revenue`. **Features:** customer gender/age/Prime, city, state, category, brand, seller rating, verified seller, payment method, courier. Quantity, price and discount are **excluded on purpose**, since they would reveal the answer. Random 80/20 split (144,000 train / 36,000 test).
@@ -266,24 +293,31 @@ All three models read from the Gold layer and export their predictions to CSV fo
 - Aggregate prediction is close (**₹639.9 M predicted vs ₹644.3 M actual** on the test set), but **WAPE is 51.2%**, so individual item predictions are rough.
 - **Top driver:** category (Electronics alone accounts for 58% of feature importance), then seller rating (13.7%).
 
----
+<img width="545" height="265" alt="image" src="https://github.com/user-attachments/assets/863279ff-867d-4079-9c96-cf04bd0c03bb" />
+
 
 ## 📊 Power BI Dashboards
 
 The report has three navigable pages with Year/Month and Gender slicers.
 
 ### Page 1: Sales Forecast
-![Sales Forecast dashboard](images/01_sales_forecast_dashboard.png)
+<img width="1912" height="851" alt="image" src="https://github.com/user-attachments/assets/7e4aca70-d910-4157-ba87-a407baca7f7b" />
+<img width="1372" height="697" alt="image" src="https://github.com/user-attachments/assets/c3a520b9-12c6-43ab-a2fe-39ae6c9daae0" />
+
 
 KPI cards for **actual revenue, forecast revenue, MAE and WAPE**, an actual-vs-predicted column chart that can be drilled from quarter to month, and a waterfall comparing forecast error across periods. Use it to see how closely the forecast tracks reality and in which periods it drifts.
 
 ### Page 2: Customer Churn
-![Customer Churn dashboard](images/02_customer_churn_dashboard.png)
+<img width="1332" height="712" alt="image" src="https://github.com/user-attachments/assets/a5093e70-beac-4f21-abd0-505bfca37756" />
+<img width="1343" height="660" alt="image" src="https://github.com/user-attachments/assets/518de6c7-8b64-4504-99ea-bfd533c2dc9b" />
+
+
 
 Customer-level KPIs with a gender slicer, an actual-vs-predicted churn comparison, and a confusion-matrix heat map of scored customers. Use it to see how many at-risk customers the model catches and how many it misses.
 
 ### Page 3: Revenue Prediction
-![Revenue Prediction dashboard](images/03_revenue_prediction_dashboard.png)
+<img width="1348" height="630" alt="image" src="https://github.com/user-attachments/assets/8fab0ba2-7abf-4a7a-a1b0-b4dd5aea1eb8" />
+
 
 KPI cards for actual vs predicted revenue, variance, MAE and error %, a scatter plot of actual vs predicted revenue coloured by category, and a heat map of error by category. Use it to find categories where the model is least reliable.
 
@@ -385,7 +419,7 @@ Amazon_Model/
 
 ---
 
-## 👩‍💻 Author & Contact
+##  Author & Contact
 
 **Sonam Gupta**
 B.Sc. Computer Science (Honours) · Aspiring Data Analyst
@@ -396,4 +430,3 @@ Skills: SQL · Python · Power BI · Machine Learning · Excel
 
 ⭐ If you found this project useful, consider giving the repository a star.
 
-**Note:** This is an independent educational portfolio project using an Amazon-style simulated dataset. It is not affiliated with or endorsed by Amazon.
